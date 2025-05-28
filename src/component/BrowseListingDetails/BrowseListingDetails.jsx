@@ -19,6 +19,9 @@ const BrowseListingDetails = () => {
     // console.log(listingDetails.useremail,user.email);
 
 
+    
+
+
 
     const handleLikeCount = () => {
         fetch(`https://roommate-finder-server-weld.vercel.app/roommate/like/${listingDetails._id}`, {
@@ -32,7 +35,7 @@ const BrowseListingDetails = () => {
             })
     }
 
-    
+
     // const handleSameUserLike = () => {
     //     Swal.fire({
     //         icon: "error",

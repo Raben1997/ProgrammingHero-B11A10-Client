@@ -45,8 +45,18 @@ export const router = createBrowserRouter([
             {
                 path: "/my_listing/:id",
                 element: <PrivateRouter><MyListingUpdate></MyListingUpdate></PrivateRouter>,
-                loader: ({ params }) => fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${params.id}`),
-                hydrateFallbackElement: <Loading></Loading>
+                // loader: ({ params }) => fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${params.id}`),
+                loader: async ({ params }) => {
+                    const res = await fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${params.id}`);
+
+                    if (!res.ok) {
+                        throw new Response("Not Found", { status: 404 });
+                    }
+
+                    return res;
+                },
+                hydrateFallbackElement: <Loading></Loading>,
+                errorElement: <NotFound></NotFound>,
             },
             {
                 path: "/browse_listings",
@@ -57,8 +67,18 @@ export const router = createBrowserRouter([
             {
                 path: "/browse_listing/:id",
                 element: <PrivateRouter> <BrowseListingDetails></BrowseListingDetails></PrivateRouter>,
-                loader: ({ params }) => fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${params.id}`),
-                hydrateFallbackElement: <Loading></Loading>
+                // loader: ({ params }) => fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${params.id}`),
+                loader: async ({ params }) => {
+                    const res = await fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${params.id}`);
+
+                    if (!res.ok) {
+                        throw new Response("Not Found", { status: 404 });
+                    }
+
+                    return res;
+                },
+                hydrateFallbackElement: <Loading></Loading>,
+                errorElement: <NotFound></NotFound>,
             },
             {
                 path: "*",
