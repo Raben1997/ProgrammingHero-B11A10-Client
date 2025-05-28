@@ -32,6 +32,7 @@ const BrowseListingDetails = () => {
                     <p><b>Availability :</b> {listingDetails.availability == 'yes' ? "Available" : "Not Available"}</p>
                     <p><b>Description :</b> {listingDetails.description}</p>
                     <p><b>Likes : </b><span className='inline-block pr-4'>{likeCount}</span>
+
                     
                     <button onClick={handleLikeCount} className='btn btn-primary'><AiFillLike /></button>
 
