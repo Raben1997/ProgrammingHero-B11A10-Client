@@ -42,7 +42,6 @@ const BrowseListingDetails = () => {
 
 
 
-
     return (
         <>
             <Navbar></Navbar>
