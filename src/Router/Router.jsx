@@ -65,6 +65,10 @@ export const router = createBrowserRouter([
                 element: <NotFound></NotFound>
             }
         ]
+    },
+    {
+        path: "*",
+        element: <NotFound></NotFound>
     }
 ]);
 

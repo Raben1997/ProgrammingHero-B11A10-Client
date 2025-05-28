@@ -9,7 +9,7 @@ const Footer = () => {
 
 
     return (
-        <footer className="footer sm:footer-horizontal text-base-content p-10 border-t">
+        <footer className="footer sm:footer-horizontal text-base-content !py-10 border-t">
             <aside>
                 <Link to={"/"}><img className='max-w-[70px] md:max-w-[100px]' src={logo} alt="" /></Link>
                 <Social></Social>
@@ -22,7 +22,7 @@ const Footer = () => {
                     <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/browse_listings"}><li className='p-2'>Browse Listings</li></NavLink>
                     {
                         user && <>
-                            <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/add_to_find_roommate"}><li className='p-2'>Add Roommate</li></NavLink>
+                            <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/add_to_find_roommate"}><li className='p-2'>Add to Find Roommate</li></NavLink>
                             <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/my_listings"}><li className='p-2'>My Listings</li></NavLink>
                         </>
                     }

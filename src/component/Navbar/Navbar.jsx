@@ -3,6 +3,8 @@ import { Link, NavLink, useNavigate } from 'react-router';
 import logo from '../../assets/images/logo.png'
 import { authContextData } from '../../Provider/AuthProvider';
 import { toast } from 'react-toastify';
+import { MdNightlight } from 'react-icons/md';
+import { CiLight } from 'react-icons/ci';
 
 
 
@@ -46,8 +48,8 @@ const Navbar = () => {
         <div className="navbar !p-0 border-b">
             <div className="navbar-start">
                 <Link to={"/"}><img className='max-w-[70px] md:max-w-[100px]' src={logo} alt="" /></Link>
-                <button onClick={toggleTheme} className="btn btn-sm">
-                    Theme Mode : {darkMode ? "Light" : "Dark"}
+                <button onClick={toggleTheme} className="btn btn-sm btn-primary">
+                    {darkMode ? <CiLight /> : <MdNightlight />}
                 </button>
             </div>
             <div className="navbar-end">
@@ -63,7 +65,7 @@ const Navbar = () => {
                         <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/browse_listings"}><li className='p-2'>Browse Listings</li></NavLink>
                         {
                             user && <>
-                                <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/add_to_find_roommate"}><li className='p-2'>Add Roommate</li></NavLink>
+                                <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/add_to_find_roommate"}><li className='p-2'>Add to Find Roommate</li></NavLink>
                                 <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/my_listings"}><li className='p-2'>My Listings</li></NavLink>
                             </>
                         }
@@ -76,7 +78,7 @@ const Navbar = () => {
                         <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/browse_listings"}><li className='p-2'>Browse Listings</li></NavLink>
                         {
                             user && <>
-                                <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/add_to_find_roommate"}><li className='p-2'>Add Roommate</li></NavLink>
+                                <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/add_to_find_roommate"}><li className='p-2'>Add to Find Roommate</li></NavLink>
                                 <NavLink className={({ isActive }) => (isActive ? 'text-yellow-600' : 'hover:text-yellow-600')} to={"/my_listings"}><li className='p-2'>My Listings</li></NavLink>
                             </>
                         }
