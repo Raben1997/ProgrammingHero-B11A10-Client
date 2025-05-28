@@ -20,7 +20,7 @@ const AddToFindRoommate = () => {
 
 
 
-        fetch("http://localhost:3000/roommates", {
+        fetch("https://roommate-finder-server-weld.vercel.app/roommates", {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json'

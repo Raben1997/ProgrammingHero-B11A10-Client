@@ -21,7 +21,7 @@ const BrowseListingDetails = () => {
 
 
     const handleLikeCount = () => {
-        fetch(`http://localhost:3000/roommate/like/${listingDetails._id}`, {
+        fetch(`https://roommate-finder-server-weld.vercel.app/roommate/like/${listingDetails._id}`, {
             method: "PATCH"
         })
             .then(res => res.json())
