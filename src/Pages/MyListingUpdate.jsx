@@ -19,7 +19,7 @@ const MyListingUpdate = () => {
         // console.log(updateRoommateData);
 
 
-        fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${updateData._id}`, {
+        fetch(`http://localhost:3000/roommate/${updateData._id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'

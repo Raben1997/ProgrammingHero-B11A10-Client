@@ -31,7 +31,7 @@ const MyListings = () => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${id}`, {
+                fetch(`http://localhost:3000/roommate/${id}`, {
                     'method': 'DELETE'
                 })
                     .then(res => res.json())

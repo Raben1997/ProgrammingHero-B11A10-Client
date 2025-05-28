@@ -15,13 +15,12 @@ const AddToFindRoommate = () => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
-        const addRoommateData = Object.fromEntries(formData.entries());
-
-        // console.log(addRoommateData);
-
+        const addRoommateFormData = Object.fromEntries(formData.entries());
+        const addRoommateData = { ...addRoommateFormData, like: 0 }
 
 
-        fetch("https://roommate-finder-server-weld.vercel.app/roommates", {
+
+        fetch("http://localhost:3000/roommates", {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json'
