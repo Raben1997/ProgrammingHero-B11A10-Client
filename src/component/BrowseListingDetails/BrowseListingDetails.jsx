@@ -1,13 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import Navbar from '../Navbar/Navbar';
 import Footer from '../Footer/Footer';
 import { Slide } from 'react-awesome-reveal';
+import { AiFillLike } from 'react-icons/ai';
 
 const BrowseListingDetails = () => {
 
+    const [likeCount, setLikeCount] = useState(0);
     const listingDetails = useLoaderData();
-    console.log(listingDetails);
+    // console.log(listingDetails);
+
+    const handleLikeCount = () => {
+        setLikeCount(likeCount + 1);
+    }
 
     return (
         <>
@@ -23,8 +29,13 @@ const BrowseListingDetails = () => {
                     <p><b>Rent Amount :</b> {listingDetails.rentamount}</p>
                     <p><b>Room Type :</b> {listingDetails.roomtype}</p>
                     <p><b>Lifestyle Preferences :</b> {listingDetails.lifestylepreferences}</p>
-                    <p><b>Availability :</b> {listingDetails.availability == 'yes'?"Available":"Not Available"}</p>
+                    <p><b>Availability :</b> {listingDetails.availability == 'yes' ? "Available" : "Not Available"}</p>
                     <p><b>Description :</b> {listingDetails.description}</p>
+                    <p><b>Likes : </b><span className='inline-block pr-4'>{likeCount}</span>
+                    
+                    <button onClick={handleLikeCount} className='btn btn-primary'><AiFillLike /></button>
+
+                    </p>
                     <Link to={"/browse_listings"} className='btn btn-primary mt-3 mt-4'>Back to Browse Listings</Link>
                 </div>
             </div>

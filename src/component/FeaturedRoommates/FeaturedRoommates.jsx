@@ -7,8 +7,8 @@ const FeaturedRoommates = () => {
 
 
     const listings = useLoaderData();
-    const myListings = listings.filter(listing => listing.availability == "yes");
-    // console.log(myListings);
+    const myListings = listings.filter(listing => listing.availability === "yes");
+    console.log(myListings);
 
 
     return (
@@ -32,7 +32,7 @@ const FeaturedRoommates = () => {
                                 <th>No</th>
                                 <th>Title</th>
                                 <th>Location</th>
-                                <th>Rent Ammount</th>
+                                <th>Rent Amount</th>
                                 <th>Room Type</th>
                                 <th>Contact</th>
                             </tr>

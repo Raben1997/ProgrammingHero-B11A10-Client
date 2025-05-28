@@ -21,7 +21,7 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 element: <Home></Home>,
-                loader: () => fetch("http://localhost:3000/roommates"),
+                loader: () => fetch("https://roommate-finder-server-weld.vercel.app/roommates"),
                 hydrateFallbackElement: <Loading></Loading>
             },
             {
@@ -39,25 +39,25 @@ export const router = createBrowserRouter([
             {
                 path: "/my_listings",
                 element: <PrivateRouter><MyListings></MyListings></PrivateRouter>,
-                loader: () => fetch("http://localhost:3000/roommates"),
+                loader: () => fetch("https://roommate-finder-server-weld.vercel.app/roommates"),
                 hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: "/my_listing/:id",
                 element: <PrivateRouter><MyListingUpdate></MyListingUpdate></PrivateRouter>,
-                loader: ({ params }) => fetch(`http://localhost:3000/roommate/${params.id}`),
+                loader: ({ params }) => fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${params.id}`),
                 hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: "/browse_listings",
                 element: <BrowseListings></BrowseListings>,
-                loader: () => fetch("http://localhost:3000/roommates"),
+                loader: () => fetch("https://roommate-finder-server-weld.vercel.app/roommates"),
                 hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: "/browse_listing/:id",
                 element: <BrowseListingDetails></BrowseListingDetails>,
-                loader: ({ params }) => fetch(`http://localhost:3000/roommate/${params.id}`),
+                loader: ({ params }) => fetch(`https://roommate-finder-server-weld.vercel.app/roommate/${params.id}`),
                 hydrateFallbackElement: <Loading></Loading>
             },
             {
