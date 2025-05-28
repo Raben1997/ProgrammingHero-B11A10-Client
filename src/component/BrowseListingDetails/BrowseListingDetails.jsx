@@ -19,7 +19,6 @@ const BrowseListingDetails = () => {
     // console.log(listingDetails.useremail,user.email);
 
 
-
     const handleLikeCount = () => {
         fetch(`http://localhost:3000/roommate/like/${listingDetails._id}`, {
             method: "PATCH"
